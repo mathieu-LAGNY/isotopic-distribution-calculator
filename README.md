@@ -1,6 +1,8 @@
 # Mass spectrometer (isotopic distribution calculator)
 
 Desktop GUI for direct and inverse isotopic distribution calculations.
+Made for 17O 18O isotopic distribution work of Danielle Laurencin and Dorothée Berthomieu.
+Calculations formula were designed by Alain Berthomieu.
 
 ## Quick start
 
