@@ -1,8 +1,15 @@
-# Mass spectrometer (isotopic distribution calculator)
+# Isotopic Mass Spectrum Calculator
 
-Desktop GUI for direct and inverse isotopic distribution calculations.
-Made for 17O 18O isotopic distribution work of Danielle Laurencin and Dorothée Berthomieu.
-Calculations formula were designed by Alain Berthomieu.
+Desktop GUI for direct and inverse isotopic mass spectrum calculations.
+
+## What it does
+
+- **Direct calculation** — enter a molecular formula (e.g. `H2O`, `C6H12O6`) and get the full isotopic mass spectrum: every possible isotopologue with its mass and relative intensity.
+- **Inverse calculation** — enter a molecular formula and a measured spectrum, and the tool solves for the oxygen isotope enrichment pattern (how many atoms at each distinct oxygen site are enriched).
+
+## Origin
+
+Made for the ¹⁷O / ¹⁸O isotopic distribution work of **Danielle Laurencin** and **Dorothée Berthomieu**. Calculation formulas designed by **Alain Berthomieu**.
 
 ## Quick start
 
@@ -15,19 +22,15 @@ Or: `uv run python Interface/interface.py` (with `Interface/` on `PYTHONPATH`, a
 
 Data files `abondances/` and `spectrum_list.txt` live at the repository root.
 
-## Tests
+## Features
 
-```bash
-uv run pytest
-```
-
-## Features (UI)
-
-- **Tools → Edit isotopic abundances** — periodic table editor (Open / Save / Save as).
-- **File → Export results** — Excel or PNG after a direct calculation.
-- **Help → Accessibility** — keyboard shortcuts; see [docs/accessibility.md](docs/accessibility.md).
-
-Environment: `MASS_SPEC_LOG=DEBUG` for console logs; `MASS_SPEC_A11Y_HIGH_CONTRAST=1` for higher-contrast hints.
+- **Periodic table editor** — edit natural isotopic abundances for every element (C, H, O, Fe, …).
+- **Molecular formula parser** — standard chemical notation, including two-letter elements (Cl, Br, etc.).
+- **Resolution & sensitivity controls** — merge peaks within a resolution threshold; filter low-intensity peaks.
+- **Export** — results to Excel (`.xlsx`) or PNG chart.
+- **Interactive spectrum chart** — matplotlib bar chart shown in a popup.
+- **Keyboard shortcuts** — F5 / Ctrl+Enter to run, Enter to compute from active field, Escape to close dialogs.
+- **Accessibility** — high-contrast hints, screen-reader-friendly tables (see [docs/accessibility.md](docs/accessibility.md)).
 
 ## Frozen desktop app
 
@@ -37,9 +40,27 @@ cd Interface
 uv run python build_exe.py
 ```
 
-On Windows the output is `Interface/dist/interface.exe`. On Linux and macOS it is `Interface/dist/interface`. Details: [docs/packaging.md](docs/packaging.md).
+| OS | Output |
+|----|--------|
+| Windows | `Interface/dist/interface.exe` (about 40–120 MiB) |
+| Linux / macOS | `Interface/dist/interface` |
 
-Official builds: push a tag `v0.5.0` (match `pyproject.toml` version) to create a [GitHub Release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) with Windows, Linux, and macOS (arm64) zips and binaries.
+The bundle unpacks to a temp folder on first start and copies `abondances/` and `spectrum_list.txt` next to the binary. Startup is slower than running from source.
+
+Smoke check:
+
+```powershell
+$env:MASS_SPEC_SMOKE = "1"
+$env:MASS_SPEC_SMOKE_OUT = "smoke.txt"
+Start-Process -FilePath ".\interface.exe" -Wait
+Get-Content smoke.txt
+```
+
+## Tests
+
+```bash
+uv run pytest
+```
 
 ## Maintenance
 
@@ -60,6 +81,13 @@ Official builds: push a tag `v0.5.0` (match `pyproject.toml` version) to create 
 | `TODO.txt` | Follow-ups |
 
 Calculation cores `calcul_direct.py` and `calcul_inverse.py` keep legacy French comments by project convention.
+
+## Environment variables
+
+| Variable | Purpose |
+|----------|---------|
+| `MASS_SPEC_LOG=DEBUG` | Enable detailed console logs |
+| `MASS_SPEC_A11Y_HIGH_CONTRAST=1` | Higher-contrast hints for accessibility |
 
 ## Contact
 
